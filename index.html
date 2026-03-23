@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whot Lite</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <h1>WHOT LITE</h1>
+          <p class="subtitle">Player vs Computer</p>
+        </div>
+
+        <div class="top-actions">
+          <button id="newGameBtn" class="btn btn-primary">New Game</button>
+        </div>
+      </header>
+
+      <section class="dashboard">
+        <div class="panel score-panel">
+          <div class="score-box">
+            <span class="label">You</span>
+            <span id="playerCount" class="value">0 cards</span>
+          </div>
+          <div class="score-box">
+            <span class="label">Computer</span>
+            <span id="computerCount" class="value">0 cards</span>
+          </div>
+          <div class="score-box turn-box">
+            <span class="label">Turn</span>
+            <span id="turnDisplay" class="value">-</span>
+          </div>
+        </div>
+
+        <div class="panel center-panel">
+          <div class="deck-zone">
+            <div class="stack-wrap">
+              <div id="marketPile" class="card back-card market-card">
+                <span>MARKET</span>
+              </div>
+              <div class="market-count" id="deckCount">0</div>
+            </div>
+
+            <div class="stack-wrap">
+              <div id="topCard" class="card face-card big-card">
+                <div class="shape">★</div>
+                <div class="number">0</div>
+                <div class="shape bottom">★</div>
+              </div>
+              <div class="small-note">Top Card</div>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <p id="statusText" class="status">Loading game...</p>
+            <p id="ruleText" class="rule-text">
+              Play a card that matches shape or number.
+            </p>
+
+            <div id="requestedShapeBox" class="request-box hidden">
+              Requested shape:
+              <span id="requestedShapeText">-</span>
+            </div>
+
+            <div class="controls">
+              <button id="drawBtn" class="btn">Draw from Market</button>
+              <button id="passBtn" class="btn btn-muted">Pass</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="opponent-area">
+        <div class="hand-header">
+          <h2>Computer Hand</h2>
+        </div>
+        <div id="computerHand" class="computer-hand"></div>
+      </section>
+
+      <section class="player-area">
+        <div class="hand-header">
+          <h2>Your Hand</h2>
+        </div>
+        <div id="playerHand" class="player-hand"></div>
+      </section>
+    </main>
+
+    <div id="shapeModal" class="modal hidden">
+      <div class="modal-card">
+        <h3>Choose a shape for WHOT 20</h3>
+        <div class="shape-grid">
+          <button class="shape-btn" data-shape="circle">● Circle</button>
+          <button class="shape-btn" data-shape="triangle">▲ Triangle</button>
+          <button class="shape-btn" data-shape="cross">✚ Cross</button>
+          <button class="shape-btn" data-shape="square">■ Square</button>
+          <button class="shape-btn" data-shape="star">★ Star</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="endModal" class="modal hidden">
+      <div class="modal-card">
+        <h3 id="endTitle">Game Over</h3>
+        <p id="endMessage">Someone won.</p>
+        <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
